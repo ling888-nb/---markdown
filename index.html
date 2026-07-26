@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111b2e" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>&#x58A8;&#x8BB0; &middot; &#x6587;&#x6863;&#x8F6C; Markdown</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <template id="file-guide">
+      <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; min-width: 320px; color: #1b2940; background: linear-gradient(145deg, #f7f9ff 0%, #ffffff 54%, #eef3ff 100%); font-family: "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif; }
+        .guide { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+        .card { width: min(100%, 620px); padding: 46px; background: rgba(255,255,255,.94); border: 1px solid #dde5f2; border-radius: 20px; box-shadow: 0 22px 65px rgba(36, 67, 125, .13); }
+        .mark { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; color: #fff; background: #3567e8; font-size: 24px; box-shadow: 0 8px 18px rgba(53,103,232,.28); }
+        h1 { margin: 22px 0 12px; font-size: 27px; letter-spacing: -.6px; } p { margin: 0; color: #617089; line-height: 1.8; font-size: 15px; }
+        .step { margin: 26px 0 0; padding: 18px 19px; border-radius: 12px; color: #40506a; background: #f5f8ff; line-height: 1.75; }
+        code { display: inline-block; margin: 7px 0; padding: 5px 9px; border-radius: 6px; color: #244fba; background: #e5edff; font-family: Consolas, monospace; font-size: 13px; }
+        .tip { margin-top: 19px; color: #8a96a9; font-size: 12px; }
+      </style>
+      <main class="guide"><section class="card">
+        <div class="mark">&#128196;</div>
+        <h1>&#x8BF7;&#x4F7F;&#x7528;&#x542F;&#x52A8;&#x7A0B;&#x5E8F;&#x6253;&#x5F00;</h1>
+        <p>&#x8FD9;&#x4E2A;&#x9879;&#x76EE;&#x662F; Web &#x5E94;&#x7528;&#xFF0C;&#x4E0D;&#x80FD;&#x76F4;&#x63A5;&#x53CC;&#x51FB; <code>index.html</code> &#x8FD0;&#x884C;&#x3002;&#x76F4;&#x63A5;&#x6253;&#x5F00;&#x4F1A;&#x65E0;&#x6CD5;&#x52A0;&#x8F7D; React &#x548C;&#x8F6C;&#x6362;&#x7EC4;&#x4EF6;&#x3002;</p>
+        <div class="step"><strong>&#x6B63;&#x786E;&#x6253;&#x5F00;&#x65B9;&#x5F0F;</strong><br />1. &#x5728;&#x5F53;&#x524D;&#x6587;&#x4EF6;&#x5939;&#x53CC;&#x51FB;<br /><code>&#x542F;&#x52A8;&#x5E94;&#x7528;.cmd</code><br />2. &#x7A0D;&#x7B49;&#x7247;&#x523B;&#xFF0C;&#x6D4F;&#x89C8;&#x5668;&#x4F1A;&#x81EA;&#x52A8;&#x6253;&#x5F00;&#x8F6C;&#x6362;&#x5DE5;&#x5177;&#x3002;</div>
+        <p class="tip">&#x4E5F;&#x53EF;&#x5728;&#x7EC8;&#x7AEF;&#x8FD0;&#x884C; <code>npm run dev</code>&#xFF0C;&#x518D;&#x8BBF;&#x95EE; http://127.0.0.1:5173&#x3002;</p>
+      </section></main>
+    </template>
+    <script type="module">
+      const root = document.getElementById("root");
+      if (window.location.protocol === "file:") {
+        document.title = "墨记 · 启动说明";
+        root.append(document.getElementById("file-guide").content.cloneNode(true));
+      } else {
+        import("/src/main.tsx");
+      }
+    </script>
+  </body>
+</html>
